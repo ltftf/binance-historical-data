@@ -1,5 +1,5 @@
 export class IncorrectParamError extends Error {
-  constructor(message) {
+  constructor(message: string) {
     super(message);
     this.name = "IncorrectParamError";
   }

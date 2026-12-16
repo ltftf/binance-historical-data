@@ -1,13 +1,13 @@
 {
   "name": "binance-historical-data",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
-    "test-endpoints": "node tests/endpoints/index.js",
-    "test-aggregation": "node tests/aggregation/index.js",
-    "test-headers": "node tests/headers/index.js",
-    "build": "rollup -c",
+    "test": "node --test -- tests/*.test.js",
+    "test-endpoints": "node --test -- tests/endpoints/index.js",
+    "test-aggregation": "node --test -- tests/aggregation/index.js",
+    "test-integrity": "node --test -- tests/integrity/index.js",
+    "build": "esbuild src/index.ts --format=esm --outfile=bin/binance-fetch.js --platform=node --bundle --packages=external",
     "prepack": "npm run build"
   },
   "bin": {
@@ -32,17 +32,23 @@
   "license": "MIT",
   "description": "Download historical trading data from Binance in .csv format",
   "dependencies": {
-    "commander": "^12.1.0",
-    "log-symbols": "^7.0.0",
-    "ora": "^8.1.0",
+    "commander": "^15.1.0",
+    "log-symbols": "^7.0.1",
+    "ora": "^8.2.0",
     "ospath": "^1.2.2",
+    "pretty-bytes": "^7.2.0",
+    "pretty-ms": "^10.0.0",
     "unzipper": "^0.12.5"
   },
   "devDependencies": {
-    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@fast-csv/parse": "^5.0.8",
+    "@types/node": "^26.6.12",
+    "@types/ospath": "^1.2.3",
+    "@types/unzipper": "^0.10.11",
     "chokidar": "^4.0.1",
-    "rollup": "^4.21.2",
-    "vitest": "^3.0.8"
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   },
   "files": [
     "bin/binance-fetch.js"

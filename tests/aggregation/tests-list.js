@@ -63,4 +63,12 @@ export const Tests = [
     intervals: "1d",
     expectedFiles: 1,
   },
+  {
+    product: "usd-m",
+    dataType: "klines",
+    date: "2022-05-01 2022-07-15",
+    symbols: "sandusdt oneusdt",
+    intervals: "1h 4h",
+    expectedFiles: 4,
+  },
 ];

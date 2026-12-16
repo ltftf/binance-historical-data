@@ -1,4 +1,4 @@
-export const products = ["spot", "usd-m", "coin-m", "option"];
+export const products = ["spot", "usd-m", "coin-m", "option"] as const;
 export const spotDataTypes = ["klines", "aggTrades", "trades"];
 export const coinMDailyDataTypes = [
   "aggTrades",
